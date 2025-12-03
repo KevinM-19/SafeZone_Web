@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeZone - Dashboard</title>
+    <link rel="stylesheet" href="styles/dashboard.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="background"></div>
+
+    <div class="dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <img
+            src="./assets/logo-safe-zone.png"
+            alt="SafeZone"
+            class="sidebar-logo"
+          />
+          <div class="sidebar-title">SafeZone Admin</div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="#" class="sidebar-item active">
+            <img
+              src="./assets/dashboard.svg"
+              class="nav-icon"
+              alt="Dashboard"
+            />
+            <span>Dashboard</span>
+          </a>
+          <a href="usuarios.html" class="sidebar-item">
+            <img src="./assets/iconusuario.svg" />
+            <span>Usuarios</span>
+          </a>
+          <a href="comunidades.html" class="sidebar-item">
+            <img src="./assets/icon_comu.svg" />
+            <span>Comunidades</span>
+          </a>
+          <a href="reportes.html" class="sidebar-item">
+            <img src="./assets/icon_repo.svg" />
+            <span>Reportes</span>
+          </a>
+          <a href="analisis.html" class="sidebar-item">
+            <img src="./assets/icon_ia.svg" />
+            <span>IA Análisis</span>
+          </a>
+          <a href="codigocmu.html" class="sidebar-item">
+            <img src="./assets/icon_acceso.svg" />
+            <span>Código Acceso</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="btnSalir" class="sidebar-logout">Salir</button>
+          <span class="sidebar-version">v1.0 - SafeZone</span>
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="dashboard-main">
+        <!-- FILA SUPERIOR: KPIs -->
+        <section class="top-cards">
+          <article class="card card-kpi">
+            <h3>Reportes hoy</h3>
+            <p class="kpi-value">32</p>
+          </article>
+
+          <article class="card card-kpi">
+            <h3>Falsos positivos (IA)</h3>
+            <p class="kpi-value">4</p>
+            <p class="kpi-sub kpi-warning">+2 casos</p>
+          </article>
+
+          <article class="card card-sla">
+            <header class="card-sla-header">
+              <h3 class="card-sla-title">SLA de atención (meta trimestral)</h3>
+              <p class="card-sla-subtitle">Objetivo &gt; 80%</p>
+            </header>
+            <div class="card-sla-body">
+              <div class="sla-gauge">
+                <div class="sla-gauge-arc">
+                  <div class="sla-gauge-indicator"></div>
+                </div>
+                <div class="sla-gauge-center">
+                  <span class="sla-gauge-value">84%</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-kpi">
+            <h3>Usuarios activos</h3>
+            <p class="kpi-value">80</p>
+          </article>
+        </section>
+
+        <!-- FILA MEDIA: COMUNIDADES + GRÁFICA -->
+        <section class="middle-cards">
+          <article class="card card-communities">
+            <header class="card-header">
+              <h3>Comunidades</h3>
+            </header>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Comunidad</th>
+                  <th>Miembros</th>
+                  <th>Activas</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>P1&nbsp; Parque-Industrial</td>
+                  <td>126</td>
+                  <td><span class="tag">12 reportes / día</span></td>
+                  <td><a href="#" class="link">Ver</a></td>
+                </tr>
+                <tr>
+                  <td>F2&nbsp; Milchichig</td>
+                  <td>98</td>
+                  <td><span class="tag">8 reportes / día</span></td>
+                  <td><a href="#" class="link">Ver</a></td>
+                </tr>
+                <tr>
+                  <td>AZ&nbsp; Quinta Chica</td>
+                  <td>143</td>
+                  <td><span class="tag">15 reportes / día</span></td>
+                  <td><a href="#" class="link">Ver</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="card card-growth">
+            <header class="card-header">
+              <h3>Crecimiento de reportes (últimos 6 meses)</h3>
+            </header>
+
+            <div class="growth-chart-container">
+              <canvas id="reportesChart"></canvas>
+            </div>
+
+            <div class="growth-footer">
+              <button class="pill">Mes actual: Dic</button>
+              <button class="pill pill-outline">2025</button>
+              <span class="pill pill-outline pill-small">
+                Tipos: Robo · Accidente · Incendio
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <!-- FILA INFERIOR: ALERTAS + TOP COMUNIDADES -->
+        <section class="bottom-cards">
+          <article class="card card-alerts">
+            <header class="card-header">
+              <h3>Últimas alertas</h3>
+            </header>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Hora</th>
+                  <th>Tipo</th>
+                  <th>Comunidad</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>09:21</td>
+                  <td>Robo</td>
+                  <td>Parque-Industrial</td>
+                  <td class="status status-ok">Atendido</td>
+                </tr>
+                <tr>
+                  <td>08:57</td>
+                  <td>Incendio</td>
+                  <td>Milchichig</td>
+                  <td class="status status-pending">Pendiente</td>
+                </tr>
+                <tr>
+                  <td>08:40</td>
+                  <td>Accidente</td>
+                  <td>Quinta Chica</td>
+                  <td class="status status-progress">En curso</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="card card-top">
+            <div class="card-top-col">
+              <header class="card-header">
+                <h3>Top comunidades (últimos 7 días)</h3>
+              </header>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Comunidad</th>
+                    <th>Reportes</th>
+                    <th>Var.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Parque-industrial</td>
+                    <td>92</td>
+                    <td class="var var-up">+12%</td>
+                  </tr>
+                  <tr>
+                    <td>Milchichig</td>
+                    <td>81</td>
+                    <td class="var var-down">-4%</td>
+                  </tr>
+                  <tr>
+                    <td>Quinta Chica</td>
+                    <td>67</td>
+                    <td class="var var-up">+6%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card-top-col">
+              <header class="card-header">
+                <h3>Nuevos reportes</h3>
+              </header>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Tipo</th>
+                    <th>Comunidad</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>RPT-120</td>
+                    <td>Kevin</td>
+                    <td>Robo</td>
+                    <td>Parque-industrial</td>
+                  </tr>
+                  <tr>
+                    <td>RPT-121</td>
+                    <td>Andrea</td>
+                    <td>Incendio</td>
+                    <td>Milchichig</td>
+                  </tr>
+                  <tr>
+                    <td>RPT-122</td>
+                    <td>Samy</td>
+                    <td>Accidente</td>
+                    <td>Quinta Chica</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Tu archivo JS externo -->
+    <script src="./logica/grafico.js"></script>
+    <script src="./logica/logout.js"></script>
+  </body>
+</html>

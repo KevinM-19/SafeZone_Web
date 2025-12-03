@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeZone - Reportes</title>
+    <link rel="stylesheet" href="styles/reporte.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="background"></div>
+
+    <div class="dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <img
+            src="./assets/logo-safe-zone.png"
+            alt="SafeZone"
+            class="sidebar-logo"
+          />
+          <div class="sidebar-title">SafeZone Admin</div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="dashboard.html" class="sidebar-item">
+            <img
+              src="./assets/dashboard.svg"
+              class="nav-icon"
+              alt="Dashboard"
+            />
+            <span>Dashboard</span>
+          </a>
+          <a href="usuarios.html" class="sidebar-item">
+            <img src="./assets/iconusuario.svg" />
+            <span>Usuarios</span>
+          </a>
+          <a href="comunidades.html" class="sidebar-item">
+            <img src="./assets/icon_comu.svg" />
+            <span>Comunidades</span>
+          </a>
+          <a href="#" class="sidebar-item active">
+            <img src="./assets/icon_repo.svg" />
+            <span>Reportes</span>
+          </a>
+          <a href="analisis.html" class="sidebar-item">
+            <img src="./assets/icon_ia.svg" />
+            <span>IA Análisis</span>
+          </a>
+          <a href="codigocmu.html" class="sidebar-item">
+            <img src="./assets/icon_acceso.svg" />
+            <span>Código Acceso</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="btnSalir" class="sidebar-logout">Salir</button>
+          <span class="sidebar-version">v1.0 - SafeZone</span>
+        </div>
+      </aside>
+
+      <!-- ===== CONTENIDO PRINCIPAL ===== -->
+      <main class="reportes-main">
+        <section class="reportes-panel">
+          <h1 class="panel-title">Reportes Recientes</h1>
+
+          <!-- KPIs -->
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Reportes</span>
+              <span class="kpi-value">15</span>
+            </div>
+
+            
+          </div>
+
+          <!-- Filtros tipo "pill" -->
+          <div class="filters-row">
+            <button class="filter-pill">Tipo de reporte</button>
+            <button class="filter-pill">Estado</button>
+            <button class="filter-pill">Comunidad</button>
+            <button class="filter-pill">dd/mm/aaaa</button>
+          </div>
+
+          <!-- Tabla principal -->
+          <section class="tabla-panel">
+            <div class="tabla-inner">
+              <table class="tabla-reportes">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Tipo</th>
+                    <th>Comunidad</th>
+                    <th>Fecha</th>
+                    <th>Ubicación</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>RPT-11</td>
+                    <td>Kevin Moscoso</td>
+                    <td>Robo</td>
+                    <td>Parque Industrial</td>
+                    <td>07/11/2025</td>
+                    <td>Parque Industrial</td>
+                    <td>
+                      
+                    </td>
+                    <td class="acciones">
+                      <button class="icon-button">
+                        <img src="./assets/icon_edit.svg" alt="Editar" />
+                      </button>
+                      <button class="icon-button">
+                        <img src="./assets/icon_eliminar.svg" alt="Eliminar" />
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>RPT-12</td>
+                    <td>Andres Illescas</td>
+                    <td>Incendio</td>
+                    <td>Milchichig</td>
+                    <td>08/11/2025</td>
+                    <td>Milchichig</td>
+                    <td>
+                      
+                    </td>
+                    <td class="acciones">
+                      <button class="icon-button">
+                        <img src="./assets/icon_edit.svg" alt="Editar" />
+                      </button>
+                      <button class="icon-button">
+                        <img src="./assets/icon_eliminar.svg" alt="Eliminar" />
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>RPT-13</td>
+                    <td>Samy López</td>
+                    <td>Accidente</td>
+                    <td>Quinta Chica</td>
+                    <td>08/11/2025</td>
+                    <td>Quinta Chica</td>
+                    <td>
+                      
+                    </td>
+                    <td class="acciones">
+                      <button class="icon-button">
+                        <img src="./assets/icon_edit.svg" alt="Editar" />
+                      </button>
+                      <button class="icon-button">
+                        <img src="./assets/icon_eliminar.svg" alt="Eliminar" />
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="panel-update">
+            Última actualización: 09/11/2025, 10:20
+          </p>
+        </section>
+      </main>
+    </div>
+    <script src="./logica/logout.js"></script>
+    </div>
+  </body>
+</html>

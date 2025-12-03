@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeZone - IA Análisis</title>
+    <link rel="stylesheet" href="styles/codigocom.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="background"></div>
+
+    <div class="dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <img
+            src="./assets/logo-safe-zone.png"
+            alt="SafeZone"
+            class="sidebar-logo"
+          />
+          <div class="sidebar-title">SafeZone Admin</div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="dashboard.html" class="sidebar-item">
+            <img
+              src="./assets/dashboard.svg"
+              class="nav-icon"
+              alt="Dashboard"
+            />
+            <span>Dashboard</span>
+          </a>
+          <a href="usuarios.html" class="sidebar-item">
+            <img src="./assets/iconusuario.svg" />
+            <span>Usuarios</span>
+          </a>
+          <a href="comunidades.html" class="sidebar-item">
+            <img src="./assets/icon_comu.svg" />
+            <span>Comunidades</span>
+          </a>
+          <a href="reportes.html" class="sidebar-item ">
+            <img src="./assets/icon_repo.svg" />
+            <span>Reportes</span>
+          </a>
+          <a href="analisis.html" class="sidebar-item">
+            <img src="./assets/icon_ia.svg" />
+            <span>IA Análisis</span>
+          </a>
+          <a href="#" class="sidebar-item active">
+            <img src="./assets/icon_acceso.svg" />
+            <span>Código Acceso</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="btnSalir" class="sidebar-logout">Salir</button>
+          <span class="sidebar-version">v1.0 - SafeZone</span>
+        </div>
+      </aside>
+      <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main class="main">
+
+      <section class="panel">
+        <h1 class="title">Generar Código de Comunidad</h1>
+
+        <div class="form-container">
+
+          <!-- FORMULARIO -->
+          <div class="form-card">
+
+            <label>Nombre de la Comunidad</label>
+            <input type="text" placeholder="Ejem: Quinta Chica" id="inputComunidad">
+
+            <label>Rol Asignado para este código</label>
+            <select id="inputRol">
+              <option>Residente (Usuario Normal)</option>
+              <option>Administrador</option>
+              <option>Supervisor</option>
+            </select>
+
+            <button id="btnGenerar" class="btn-primary">Crear Código</button>
+          </div>
+
+          <!-- CUADRO DE CÓDIGO GENERADO -->
+          <div class="codigo-card">
+            <p class="codigo-label">El código generado aparecerá aquí</p>
+
+            <div id="codigoGenerado" class="codigo-box">---</div>
+
+            <p class="codigo-msg">Entrega este código a los usuarios para que se unan.</p>
+
+            <button id="btnCopiar" class="copy-btn">Copiar</button>
+          </div>
+        </div>
+
+        <!-- TABLA CÓDIGOS GENERADOS -->
+        <h2 class="subtitle">Últimos códigos generados</h2>
+
+        <div class="table-wrapper">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Comunidad</th>
+                <th>Rol</th>
+                <th>Fecha Creación</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td><span class="codigo-pill">PAR-9X21</span></td>
+                <td>Parque Industrial</td>
+                <td>Residente</td>
+                <td>24/11/2025</td>
+                <td><span class="badge badge-ok">Activo</span></td>
+                <td><img src="./assets/icon_eliminar.svg" class="trash-icon"></td>
+              </tr>
+
+              <tr>
+                <td><span class="codigo-pill">QUI-33B2</span></td>
+                <td>Quinta Chica</td>
+                <td>Administrador</td>
+                <td>23/11/2025</td>
+                <td><span class="badge badge-ok">Activo</span></td>
+                <td><img src="./assets/icon_eliminar.svg" class="trash-icon"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="./logica/logout.js"></script>
+  <script src="./logica/generarcodigo.js"></script>
+  </body>
+</html>

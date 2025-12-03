@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeZone - Usuarios</title>
+    <link rel="stylesheet" href="styles/usuario.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="background"></div>
+
+    <div class="dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <img
+            src="./assets/logo-safe-zone.png"
+            alt="SafeZone"
+            class="sidebar-logo"
+          />
+          <div class="sidebar-title">SafeZone Admin</div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="dashboard.html" class="sidebar-item">
+            <img
+              src="./assets/dashboard.svg"
+              class="nav-icon"
+              alt="Dashboard"
+            />
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="sidebar-item active">
+            <img src="./assets/iconusuario.svg" />
+            <span>Usuarios</span>
+          </a>
+          <a href="comunidades.html" class="sidebar-item">
+            <img src="./assets/icon_comu.svg" />
+            <span>Comunidades</span>
+          </a>
+          <a href="reportes.html" class="sidebar-item">
+            <img src="./assets/icon_repo.svg" />
+            <span>Reportes</span>
+          </a>
+          <a href="analisis.html" class="sidebar-item">
+            <img src="./assets/icon_ia.svg" />
+            <span>IA Análisis</span>
+          </a>
+          <a href="codigocmu.html" class="sidebar-item">
+            <img src="./assets/icon_acceso.svg" />
+            <span>Código Acceso</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="btnSalir" class="sidebar-logout">Salir</button>
+          <span class="sidebar-version">v1.0 - SafeZone</span>
+        </div>
+      </aside>
+      <main class="usuarios-main">
+        <div class="usuario-panel">
+          <h1 class="usuarios-title">Usuarios</h1>
+
+          <!-- Buscador -->
+          <div class="usuarios-search">
+            <input
+              type="text"
+              placeholder="Buscar por nombre o comunidad..."
+              class="usuarios-search-input"
+            />
+          </div>
+
+          <!-- Tarjeta grande glass con tabla -->
+          <section class="usuarios-card">
+            <div class="usuarios-card-inner">
+              <table class="usuarios-table">
+                <thead>
+                  <tr>
+                    <th>Foto</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Comunidad</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Último Acceso</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <img
+                        src="./assets/icon_imagen.svg"
+                        alt="foto"
+                        class="user-photo-icon"
+                      />
+                    </td>
+                    <td>Angie Illescas</td>
+                    <td>angieillescask@gmail.com</td>
+                    <td>0945705855</td>
+                    <td>Parque-Industrial</td>
+                    <td>Usuario</td>
+                    <td>
+                      <span class="badge badge-success">Activo</span>
+                    </td>
+                    <td>
+                      <span>09/11/2025</span><br />
+                      <span class="time">09:32</span>
+                    </td>
+                    <td class="acciones">
+                      <button class="icon-button">
+                        <img src="./assets/icon_edit.svg" alt="Editar" />
+                      </button>
+                      <button class="icon-button">
+                        <img src="./assets/icon_eliminar.svg" alt="Eliminar" />
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <img
+                        src="./assets/icon_imagen.svg"
+                        alt="foto"
+                        class="user-photo-icon"
+                      />
+                    </td>
+                    <td>Kevin Moscoso</td>
+                    <td>kevin@gmail.com</td>
+                    <td>0931897825</td>
+                    <td>Milchichig</td>
+                    <td>Usuario</td>
+                    <td>
+                      <span class="badge badge-success">Activo</span>
+                    </td>
+                    <td>
+                      <span>08/11/2025</span><br />
+                      <span class="time">09:20</span>
+                    </td>
+                    <td class="acciones">
+                      <button class="icon-button">
+                        <img src="./assets/icon_edit.svg" alt="Editar" />
+                      </button>
+                      <button class="icon-button">
+                        <img src="./assets/icon_eliminar.svg" alt="Eliminar" />
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <img
+                        src="./assets/icon_imagen.svg"
+                        alt="foto"
+                        class="user-photo-icon"
+                      />
+                    </td>
+                    <td>Samy Benavides</td>
+                    <td>samy@gmail.com</td>
+                    <td>0987452258</td>
+                    <td>Quinta Chica</td>
+                    <td>Usuario</td>
+                    <td>
+                      <span class="badge badge-danger">Suspendido</span>
+                    </td>
+                    <td>
+                      <span>07/11/2025</span><br />
+                      <span class="time">18:20</span>
+                    </td>
+                    <td class="acciones">
+                      <button class="icon-button">
+                        <img src="./assets/icon_edit.svg" alt="Editar" />
+                      </button>
+                      <button class="icon-button">
+                        <img src="./assets/icon_eliminar.svg" alt="Eliminar" />
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="usuarios-update">Última actualización: 09/11/2025, 09:42</p>
+        </div>
+      </main>
+    </div>
+    <script src="./logica/logout.js"></script>
+  </body>
+</html>

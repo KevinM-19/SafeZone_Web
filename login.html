@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeZone Login</title>
+  <link rel="stylesheet" href="styles/login.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+  <div class="background"></div>
+
+  <div class="login-wrapper">
+
+    <!-- Imagen del recuadro -->
+    <img src="./assets/login.svg" class="login-frame" alt="Login Frame">
+
+    <!-- Contenido sobre la imagen -->
+    <div class="login-content">
+
+      <h1 class="title">Bienvenido</h1>
+
+      <!-- Campos -->
+      <div class="input-group">
+        <img src="./assets/mage_email.svg" class="input-icon">
+        <input type="email" placeholder="Correo Electrónico">
+      </div>
+
+      <div class="input-group">
+        <img src="./assets/password-icon.svg" class="input-icon">
+        <input type="password" placeholder="Contraseña">
+      </div>
+
+      <button id="btnLogin" class="btn-primary">Iniciar Sesión</button>
+
+      <p class="text">Inicia sesión con</p>
+
+      <button class="btn-google">
+        <img src="./assets/iconoGoogle.svg" class="google-icon">
+        <span>Inicia sesión con Google</span>
+      </button>
+
+    </div>
+  </div>
+<script src="./logica/login.js"></script>
+</body>
+</html>
